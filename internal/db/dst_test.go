@@ -2,6 +2,7 @@ package db
 
 import (
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 )
@@ -29,8 +30,8 @@ func TestCollectMessages_FallBackDayBoundaries(t *testing.T) {
 	}
 	var expected []UserMessage
 	// Insert backwards to verify extraction orders by timestamp, not insertion.
-	for index := len(fixtures) - 1; index >= 0; index-- {
-		fixture := fixtures[index]
+	for _, fixture := range slices.Backward(fixtures) {
+
 		stamp, err := time.Parse(time.RFC3339, fixture.utc)
 		if err != nil {
 			t.Fatal(err)
